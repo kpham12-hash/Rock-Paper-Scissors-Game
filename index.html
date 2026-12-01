@@ -13,13 +13,15 @@
   <!-- The 'terminal' attribute creates an interactive console for input() and print() -->
   <script type="mpy" terminal>
     import random 
-
+    
+    choices = ["rock", "paper", "scissors"]
+    
     while True: 
-      user_guess = input("Pick one: Rock, Paper, or Scissors: ").lower()
+
+      raw_guess = await input(("Pick one: Rock, Paper, or Scissors: ")
+      user_guess = (raw_guess or "").strip()
   
-      choices = ["rock", "paper", "scissors"]
       computer_choice = random.choice(choices)
-  
       print(f"You chose: {user_guess}")
       print(f"Computer chose: {computer_choice}")
   
@@ -35,7 +37,8 @@
           print(computer_choice)
           print("The computer wins!")
   
-      play_again = input("Do you want to play again? (y/n)").lower()
+      raw_again = await input("Do you want to play again? (y/n): ")
+      play_again = (raw_again or "").strip().lower()
   
       if play_again != "y":
           break
