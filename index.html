@@ -15,7 +15,7 @@
     import random 
 
     while True: 
-      user_guess = await input("Pick one: Rock, Paper, or Scissors: ").lower()
+      user_guess = (await input("Pick one: Rock, Paper, or Scissors: ").lower()
   
       choices = ["rock", "paper", "scissors"]
       computer_choice = random.choice(choices)
@@ -35,7 +35,7 @@
           print(computer_choice)
           print("The computer wins!")
   
-      play_again = await input("Do you want to play again? (y/n)").lower()
+      play_again = (await input("Do you want to play again? (y/n)").lower()
   
       if play_again != "y":
           break
