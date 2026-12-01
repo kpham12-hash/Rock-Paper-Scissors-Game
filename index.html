@@ -19,7 +19,7 @@
     while True: 
 
       raw_guess = await input(("Pick one: Rock, Paper, or Scissors: ")
-      user_guess = (raw_guess or "").strip()
+      user_guess = (raw_guess or "").strip().lower()
   
       computer_choice = random.choice(choices)
       print(f"You chose: {user_guess}")
